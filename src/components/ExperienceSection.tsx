@@ -4,8 +4,20 @@ import ExperienceCard from "./ExperienceCard";
 
 // EXPERIENCE DATA: Centralized source of truth for timeline entries
 const experienceData = [
+    {
+    period: "Sept 2026 – Present",
+    role: "Firmware Development and Test Co-op",
+    company: "General Dynamics Mission Systems–Canada",
+    location: "Calgary, Alberta",
+    logo: "/images/gdms-logo.jpg",
+    url: "https://gdmissionsystems.ca/",
+    highlights: [
+    ],
+    skills: [
+    ]
+  },
   {
-    period: "Jul 2026 – Present",
+    period: "Jul 2026 – Sept 2026",
     role: "Research Associate",
     company: "University of Calgary",
     location: "Calgary, Alberta",
