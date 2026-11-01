@@ -9,7 +9,7 @@ const experienceData = [
     role: "Research Associate",
     company: "University of Calgary",
     location: "Calgary, Alberta",
-    logo: "",
+    logo: "/images/uofc-60th-anniversary-logo.jpg",
     url: "https://www.ucalgary.ca/",
     highlights: [
     ],
