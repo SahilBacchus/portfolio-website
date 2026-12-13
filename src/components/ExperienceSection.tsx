@@ -24,8 +24,16 @@ const experienceData = [
     logo: "/images/uofc-60th-anniversary-logo.jpg",
     url: "https://www.ucalgary.ca/",
     highlights: [
+      "Built a multi-cluster IIoT testbed with MQTT-based sensor communication, Raspberry Pi data aggregation, and Jetson Nano edge servers running FastAPI to automate synchronized dataset collection for AI-based threat detection.",
+      "Developed a configurable DoS/DDoS cyberattack simulation pipeline supporting ICMP and TCP SYN flood scenarios, with adjustable traffic rates and IP spoofing.",
+      "Deployed a containerized network monitoring stack using Zeek, Suricata, and Wireshark on embedded Linux hardware to analyze port-mirrored traffic.",
     ],
     skills: [
+      "Cybersecurity", 
+      "IoT", 
+      "Networking", 
+      "Docker",
+      "Linux",
     ]
   },
   {
