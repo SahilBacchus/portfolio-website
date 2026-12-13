@@ -29,7 +29,7 @@ const experienceData = [
     ]
   },
   {
-    period: "Jun 2026 – Present",
+    period: "Jun 2026 – Sept 2026",
     role: "Software Developer",
     company: "BES Engineering",
     location: "Calgary, Alberta",
