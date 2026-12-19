@@ -20,7 +20,7 @@ export default function ProfileCard({
 }: ProfileCardProps): React.JSX.Element {
   return (
     <div
-      className={`relative w-full max-w-[280px] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/40 p-6 flex flex-col justify-center space-y-6 shadow-2xl backdrop-blur-md ${className}`}
+      className={`relative w-full max-w-[280px] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/40 p-6 flex flex-col justify-center gap-6 shadow-2xl backdrop-blur-md ${className}`}
     >
       
       {/* 
