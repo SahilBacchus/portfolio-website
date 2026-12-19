@@ -14,6 +14,7 @@ export default function AboutSection(): React.JSX.Element {
             title="Software Engineering"
             role="Student @ UofC"
             location="Calgary, AB"
+            timeZone="America/Edmonton"
             className="max-w-[360px] min-h-[460px] px-8 py-12"
           />
 

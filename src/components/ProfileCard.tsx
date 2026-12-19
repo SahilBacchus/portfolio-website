@@ -1,7 +1,7 @@
 "use client";
 
-import React from 'react';
-import { MapPin } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Clock, MapPin } from 'lucide-react';
 import Avatar from './Avatar';
 import SocialLinks from './SocialLinks';
 import DarkVeil from './DarkVeil';
@@ -11,6 +11,7 @@ interface ProfileCardProps {
   title: string;
   role: string;
   location?: string;
+  timeZone?: string;
   className?: string;
 }
 
@@ -19,8 +20,29 @@ export default function ProfileCard({
   title,
   role,
   location,
+  timeZone,
   className = "",
 }: ProfileCardProps): React.JSX.Element {
+  const [localTime, setLocalTime] = useState<string>("");
+
+  // Keep local time updated on the client to avoid SSR hydration mismatches
+  useEffect(() => {
+    if (!timeZone) return;
+
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    });
+
+    const updateTime = () => setLocalTime(formatter.format(new Date()));
+    updateTime();
+
+    const interval = setInterval(updateTime, 30_000);
+    return () => clearInterval(interval);
+  }, [timeZone]);
+
   return (
     <div
       className={`relative w-full max-w-[280px] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/40 p-6 flex flex-col justify-center gap-4 shadow-2xl backdrop-blur-md ${className}`}
@@ -52,13 +74,21 @@ export default function ProfileCard({
         </p>
       </div>
 
-      {/* PROFILE STATS: Optional metadata rows (e.g., location) */}
-      {location && (
+      {/* PROFILE STATS: Optional metadata rows (location, local time) */}
+      {(location || timeZone) && (
         <div className="flex flex-col gap-3 text-sm text-muted-foreground">
-          <div className="flex items-center gap-2.5">
-            <MapPin className="h-4 w-4 shrink-0 text-primary" />
-            <span>{location}</span>
-          </div>
+          {location && (
+            <div className="flex items-center gap-2.5">
+              <MapPin className="h-4 w-4 shrink-0 text-primary" />
+              <span>{location}</span>
+            </div>
+          )}
+          {timeZone && (
+            <div className="flex items-center gap-2.5">
+              <Clock className="h-4 w-4 shrink-0 text-primary" />
+              <span className="tabular-nums">{localTime || "--:--"}</span>
+            </div>
+          )}
         </div>
       )}
 
