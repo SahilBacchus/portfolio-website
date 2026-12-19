@@ -13,6 +13,7 @@ export default function AboutSection(): React.JSX.Element {
             avatarSrc="/images/profile-pic.jpg"
             title="Software Engineering"
             role="Student @ UofC"
+            location="Calgary, AB"
             className="max-w-[360px] min-h-[460px] px-8 py-12"
           />
 
