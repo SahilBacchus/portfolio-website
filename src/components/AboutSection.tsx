@@ -15,7 +15,6 @@ export default function AboutSection(): React.JSX.Element {
             role="Student @ UofC"
             location="Calgary, AB"
             timeZone="America/Edmonton"
-            coordinates={{ latitude: 51.0447, longitude: -114.0719 }}
             className="max-w-[360px] min-h-[460px] px-8 py-12"
           />
 
