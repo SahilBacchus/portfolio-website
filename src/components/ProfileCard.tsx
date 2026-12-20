@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Clock, MapPin, Moon, Sun } from 'lucide-react';
+import { getPosition } from 'suncalc';
 import Avatar from './Avatar';
 import SocialLinks from './SocialLinks';
 import DarkVeil from './DarkVeil';
@@ -12,6 +13,8 @@ interface ProfileCardProps {
   role: string;
   location?: string;
   timeZone?: string;
+  latitude?: number;
+  longitude?: number;
   className?: string;
 }
 
@@ -21,6 +24,8 @@ export default function ProfileCard({
   role,
   location,
   timeZone,
+  latitude,
+  longitude,
   className = "",
 }: ProfileCardProps): React.JSX.Element {
   const [localTime, setLocalTime] = useState<string>("");
@@ -37,23 +42,34 @@ export default function ProfileCard({
       timeZoneName: "short",
     });
 
-    const hourFormatter = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      hour: "numeric",
-      hour12: false,
-    });
+    const coords =
+      latitude !== undefined && longitude !== undefined
+        ? { latitude, longitude }
+        : null;
 
     const updateTime = () => {
       const now = new Date();
       setLocalTime(formatter.format(now));
-      const hour = Number(hourFormatter.format(now)) % 24;
-      setIsDaytime(hour >= 6 && hour < 18);
+      if (coords) {
+        setIsDaytime(
+          getPosition(now, coords.latitude, coords.longitude).altitude > 0 // Sun is above the horizon aka daytime
+        );
+      } else { 
+        // If no coordinates we do simple 6 am to 6pm is daytime
+        const hourFormatter = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          hour: "numeric",
+          hour12: false,
+        });
+        const hour = Number(hourFormatter.format(now)) % 24;
+        setIsDaytime(hour >= 6 && hour < 18);
+      }
     };
     updateTime();
 
     const interval = setInterval(updateTime, 30_000);
     return () => clearInterval(interval);
-  }, [timeZone]);
+  }, [timeZone, latitude, longitude]);
 
   return (
     <div
