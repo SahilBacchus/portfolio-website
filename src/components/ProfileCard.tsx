@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { Clock, MapPin } from 'lucide-react';
+import { Clock, MapPin, Moon, Sun } from 'lucide-react';
 import Avatar from './Avatar';
 import SocialLinks from './SocialLinks';
 import DarkVeil from './DarkVeil';
@@ -24,6 +24,7 @@ export default function ProfileCard({
   className = "",
 }: ProfileCardProps): React.JSX.Element {
   const [localTime, setLocalTime] = useState<string>("");
+  const [isDaytime, setIsDaytime] = useState<boolean | null>(null);
 
   // Keep local time updated on the client to avoid SSR hydration mismatches
   useEffect(() => {
@@ -36,7 +37,18 @@ export default function ProfileCard({
       timeZoneName: "short",
     });
 
-    const updateTime = () => setLocalTime(formatter.format(new Date()));
+    const hourFormatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hour: "numeric",
+      hour12: false,
+    });
+
+    const updateTime = () => {
+      const now = new Date();
+      setLocalTime(formatter.format(now));
+      const hour = Number(hourFormatter.format(now)) % 24;
+      setIsDaytime(hour >= 6 && hour < 18);
+    };
     updateTime();
 
     const interval = setInterval(updateTime, 30_000);
@@ -87,6 +99,18 @@ export default function ProfileCard({
             <div className="flex items-center gap-2.5">
               <Clock className="h-4 w-4 shrink-0 text-primary" />
               <span className="tabular-nums">{localTime || "--:--"}</span>
+              {isDaytime !== null &&
+                (isDaytime ? (
+                  <Sun
+                    className="h-3.5 w-3.5 shrink-0 text-amber-300/60"
+                    aria-label="Daytime"
+                  />
+                ) : (
+                  <Moon
+                    className="h-3.5 w-3.5 shrink-0 text-sky-300/60"
+                    aria-label="Nighttime"
+                  />
+                ))}
             </div>
           )}
         </div>
