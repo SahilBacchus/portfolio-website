@@ -7,14 +7,18 @@ import Avatar from './Avatar';
 import SocialLinks from './SocialLinks';
 import DarkVeil from './DarkVeil';
 
+interface Coordinates {
+  latitude: number;
+  longitude: number;
+}
+
 interface ProfileCardProps {
   avatarSrc: string;
   title: string;
   role: string;
   location?: string;
   timeZone?: string;
-  latitude?: number;
-  longitude?: number;
+  coordinates?: Coordinates;
   className?: string;
 }
 
@@ -24,12 +28,14 @@ export default function ProfileCard({
   role,
   location,
   timeZone,
-  latitude,
-  longitude,
+  coordinates,
   className = "",
 }: ProfileCardProps): React.JSX.Element {
   const [localTime, setLocalTime] = useState<string>("");
   const [isDaytime, setIsDaytime] = useState<boolean | null>(null);
+
+  const latitude = coordinates?.latitude;
+  const longitude = coordinates?.longitude;
 
   // Keep local time updated on the client to avoid SSR hydration mismatches
   useEffect(() => {
@@ -42,20 +48,15 @@ export default function ProfileCard({
       timeZoneName: "short",
     });
 
-    const coords =
-      latitude !== undefined && longitude !== undefined
-        ? { latitude, longitude }
-        : null;
-
     const updateTime = () => {
       const now = new Date();
       setLocalTime(formatter.format(now));
-      if (coords) {
+      if (latitude !== undefined && longitude !== undefined) {
         setIsDaytime(
-          getPosition(now, coords.latitude, coords.longitude).altitude > 0 // Sun is above the horizon aka daytime
+          getPosition(now, latitude, longitude).altitude > 0 // Sun is above the horizon aka daytime
         );
-      } else { 
-        // If no coordinates we do simple 6 am to 6pm is daytime
+      } else {
+        // If no coordinates we do simple 6 am to 6 pm is daytime
         const hourFormatter = new Intl.DateTimeFormat("en-US", {
           timeZone,
           hour: "numeric",
