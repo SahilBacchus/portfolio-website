@@ -24,19 +24,35 @@ export default function ProfileCard({
   className = "",
 }: ProfileCardProps): React.JSX.Element {
   const [localTime, setLocalTime] = useState<string>("");
+  const [relativeOffset, setRelativeOffset] = useState<string>("");
 
   // Keep local time updated on the client to avoid SSR hydration mismatches
   useEffect(() => {
     if (!timeZone) return;
 
-    const formatter = new Intl.DateTimeFormat("en-US", {
+    const timeFormatter = new Intl.DateTimeFormat("en-US", {
       timeZone,
       hour: "numeric",
       minute: "2-digit",
-      timeZoneName: "short",
     });
 
-    const updateTime = () => setLocalTime(formatter.format(new Date()));
+    const getRelativeOffset = (now: Date) => {
+      const target = new Date(now.toLocaleString("en-US", { timeZone }));
+      const local = new Date(now.toLocaleString("en-US"));
+      const diffMin = Math.round((target.getTime() - local.getTime()) / 60_000);
+
+      if (diffMin === 0) return "same time";
+      const hours = Math.abs(diffMin) / 60;
+      return `${Number.isInteger(hours) ? hours : hours.toFixed(1)}h ${
+        diffMin > 0 ? "ahead" : "behind"
+      }`;
+    };
+
+    const updateTime = () => {
+      const now = new Date();
+      setLocalTime(timeFormatter.format(now));
+      setRelativeOffset(getRelativeOffset(now));
+    };
     updateTime();
 
     const interval = setInterval(updateTime, 30_000);
@@ -86,7 +102,15 @@ export default function ProfileCard({
           {timeZone && (
             <div className="flex items-center gap-2.5">
               <Clock className="h-4 w-4 shrink-0 text-primary" />
-              <span className="tabular-nums">{localTime || "--:--"}</span>
+              <span className="tabular-nums">
+                {localTime || "--:--"}
+                {relativeOffset && (
+                  <span className="text-muted-foreground/50">
+                    {" "}
+                    · {relativeOffset}
+                  </span>
+                )}
+              </span>
             </div>
           )}
         </div>
