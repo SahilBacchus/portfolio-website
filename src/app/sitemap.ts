@@ -24,7 +24,6 @@ function getLatestGitCommitDate(paths: string[]): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const homepageLastModified = getLatestGitCommitDate([
-    "src/app/page.tsx",
     "src/components/AboutSection.tsx",
     "src/components/ExperienceSection.tsx",
     "src/components/EducationSection.tsx",
