@@ -18,6 +18,8 @@ function getLatestGitCommitDate(paths: string[]): Date {
     return new Date(commitDateStr);
   } catch (error) {
     // Fallback if running locally in a non-git environment
+    console.warn("Could not read git commit date for sitemap:", error);
+    console.info("Falling back to current date.");
     return new Date();
   }
 }
