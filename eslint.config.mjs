@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Our additional ignores
+    "src/components/ui/**", // These are 3rd party UI components
+    ".github/**",
   ]),
 ]);
 

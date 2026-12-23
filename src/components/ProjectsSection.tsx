@@ -1,6 +1,5 @@
 "use client";
 
-import { BentoGrid } from "@/components/ui/bento-grid";
 import ProjectsCard from "@/components/ProjectsCard";
 
 const projectsData = [
