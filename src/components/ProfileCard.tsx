@@ -59,6 +59,8 @@ export default function ProfileCard({
     return () => clearInterval(interval);
   }, [timeZone]);
 
+  const hasStats = Boolean(location || timeZone);
+
   return (
     <div
       className={`relative w-full max-w-[280px] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/40 p-6 flex flex-col justify-center gap-4 shadow-2xl backdrop-blur-md ${className}`}
@@ -91,7 +93,7 @@ export default function ProfileCard({
       </div>
 
       {/* PROFILE STATS: Optional metadata rows (location, local time) */}
-      {(location || timeZone) && (
+      {hasStats && (
         <div className="flex flex-col gap-3 text-sm text-muted-foreground">
           {location && (
             <div className="flex items-center gap-2.5">
