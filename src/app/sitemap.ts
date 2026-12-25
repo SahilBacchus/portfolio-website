@@ -1,7 +1,6 @@
 import { MetadataRoute } from "next";
 import { execSync } from "child_process";
-
-const BASE_URL = "https://www.sbacchus.com";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * Gets the latest Git commit date from a list of specific files or folders.
@@ -35,13 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: BASE_URL,
+      url: SITE_URL,
       lastModified: homepageLastModified, // Derived from git history
     },
 
     /* If in the future we expand to new pages, we can add them like this:
     {
-      url: `${BASE_URL}/projects`,
+      url: `${SITE_URL}/projects`,
       lastModified: projectsPageLastModified,
     },
     */
