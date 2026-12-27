@@ -1,10 +1,40 @@
 import React from "react";
+import type { IconType } from "react-icons";
+import {
+  SiCloudflare,
+  SiFastapi,
+  SiLinux,
+  SiMqtt,
+  SiNextdotjs,
+  SiNvidia,
+  SiRaspberrypi,
+  SiReact,
+  SiTypescript,
+  SiWireshark,
+  SiZod,
+} from "react-icons/si";
 import { Timeline } from "@/components/ui/timeline";
 import ExperienceCard from "./ExperienceCard";
 
 // Helper to subtly emphasize key skills and metrics inside highlight bullets
-const B = ({ children }: { children: React.ReactNode }) => (
-  <strong className="font-semibold text-foreground">{children}</strong>
+const B = ({
+  icon: Icon,
+  children,
+}: {
+  icon?: IconType;
+  children: React.ReactNode;
+}) => (
+  <strong
+    className={`font-semibold text-foreground${Icon ? " whitespace-nowrap" : ""}`}
+  >
+    {Icon && (
+      <Icon
+        className="inline-block h-3.5 w-3.5 -mt-0.5 mr-1 text-primary"
+        aria-hidden="true"
+      />
+    )}
+    {children}
+  </strong>
 );
 
 // EXPERIENCE DATA: Centralized source of truth for timeline entries
@@ -29,9 +59,9 @@ const experienceData = [
     logo: "/images/uofc-60th-anniversary-logo.jpg",
     url: "https://www.ucalgary.ca/",
     highlights: [
-      <>Built a multi-cluster IIoT testbed with <B>MQTT</B>-based sensor communication, <B>Raspberry Pi</B> data aggregation, and <B>Jetson Nano</B> edge servers running <B>FastAPI</B> to automate synchronized dataset collection for <B>AI-based threat detection</B>.</>,
+      <>Built a multi-cluster IIoT testbed with <B icon={SiMqtt}>MQTT</B>-based sensor communication, <B icon={SiRaspberrypi}>Raspberry Pi</B> data aggregation, and <B icon={SiNvidia}>Jetson Nano</B> edge servers running <B icon={SiFastapi}>FastAPI</B> to automate synchronized dataset collection for <B>AI-based threat detection</B>.</>,
       <>Developed a configurable <B>DoS/DDoS cyberattack</B> simulation pipeline supporting <B>ICMP</B> and <B>TCP SYN flood</B> scenarios, with adjustable traffic rates and IP spoofing.</>,
-      <>Deployed a containerized network monitoring stack using <B>Zeek</B>, <B>Suricata</B>, and <B>Wireshark</B> on <B>embedded Linux</B> hardware to analyze port-mirrored traffic.</>,
+      <>Deployed a containerized network monitoring stack using <B>Zeek</B>, <B>Suricata</B>, and <B icon={SiWireshark}>Wireshark</B> on <B icon={SiLinux}>embedded Linux</B> hardware to analyze port-mirrored traffic.</>,
     ],
     skills: [
       "Cybersecurity", 
@@ -49,8 +79,8 @@ const experienceData = [
     logo: "/images/beseng-logo.png",
     url: "https://www.beseng.ca",
     highlights: [
-      <>Architected and deployed a production <B>Next.js</B> web application using <B>TypeScript</B> and <B>React Server Components</B>, developing reusable frontend components, backend serverless workflows, and deployment configurations.</>,
-      <>Engineered a secure lead generation pipeline integrating <B>Cloudflare Turnstile</B>, server-side <B>Zod</B> validation, and transactional email APIs to ensure reliable user input processing while preventing automated spam with zero friction.</>
+      <>Architected and deployed a production <B icon={SiNextdotjs}>Next.js</B> web application using <B icon={SiTypescript}>TypeScript</B> and <B icon={SiReact}>React Server Components</B>, developing reusable frontend components, backend serverless workflows, and deployment configurations.</>,
+      <>Engineered a secure lead generation pipeline integrating <B icon={SiCloudflare}>Cloudflare Turnstile</B>, server-side <B icon={SiZod}>Zod</B> validation, and transactional email APIs to ensure reliable user input processing while preventing automated spam with zero friction.</>
     ],
     skills: [
       "Next.js",
