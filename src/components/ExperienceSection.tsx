@@ -119,7 +119,7 @@ const experienceData = [
     logo: "/images/beseng-logo.png",
     url: "https://www.beseng.ca",
     highlights: [
-      <>Collaborated with senior engineers to create and markup <B>electrical drawings</B> for midstream oil & gas infrastructure, including <B>single-line diagrams</B>, motor schematics, <B>PLC layouts</B>, and control panels for low-voltage power systems.</>,
+      <>Collaborated with senior engineer to create and markup <B>electrical drawings</B> for midstream oil & gas infrastructure, including <B>single-line diagrams</B>, motor schematics, <B>PLC layouts</B>, and control panels for low-voltage power systems.</>,
       <>Performed <B>grounding studies</B> using <B>ETAP</B> for <B>4.16 kV</B> systems, calculating grounding requirements to mitigate electrical shock hazards.</>,
       <>Executed <B>fugitive emission studies</B> for gas process facilities to determine <B>hazardous area classifications</B> and compliance requirements.</>
     ],
