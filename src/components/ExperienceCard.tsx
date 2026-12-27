@@ -7,7 +7,7 @@ interface ExperienceCardProps {
   role: string;
   company: string;
   location: string;
-  highlights: string[];
+  highlights: React.ReactNode[];
   skills: string[];
   logo?: string;
   url?: string;
