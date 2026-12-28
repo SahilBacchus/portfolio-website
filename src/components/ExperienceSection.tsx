@@ -29,7 +29,7 @@ const B = ({
   >
     {Icon && (
       <Icon
-        className="inline-block h-3.5 w-3.5 -mt-0.5 mr-1 text-primary"
+        className="inline-block h-3.5 w-3.5 -mt-0.5 mr-1.5 text-primary"
         aria-hidden="true"
       />
     )}
