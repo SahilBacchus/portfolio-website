@@ -23,7 +23,7 @@ export interface ProjectsCardProps {
   /** Optional alt text for the thumbnail */
   imageAlt?: string;
   /** Optional project highlights */
-  highlights?: string[];
+  highlights?: React.ReactNode[];
   /** Additional CSS classes */
   className?: string;
   /** Optional layout variant for bento emphasis */
@@ -105,7 +105,7 @@ export default function ProjectsCard({
         transformPerspective: 1200,
       }}
       className={cn(
-        "group relative flex h-full flex-col rounded-2xl border border-white/10 bg-slate-950/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl overflow-hidden",
+        "group relative flex h-full flex-col rounded-2xl border-4 border-white/10 bg-slate-950/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:shadow-2xl overflow-hidden",
         className,
       )}
     >
@@ -122,7 +122,7 @@ export default function ProjectsCard({
             alt={imageAlt}
             fill
             className={cn(
-              "object-cover object-top transition-transform duration-500 group-hover:scale-105",
+              "object-cover object-top transition-transform duration-500",
               variant === "featured"
                 ? "group-hover:scale-[1.03]"
                 : "group-hover:scale-105"
@@ -149,16 +149,17 @@ export default function ProjectsCard({
 
         {/* Highlights */}
         {highlights.length > 0 && (
-          <div className="mt-4 space-y-2">
+          <ul className="mt-4 space-y-2 list-none pl-0">
             {highlights.slice(0, 4).map((highlight, idx) => (
-              <div
+              <li
                 key={idx}
-                className="text-sm text-muted-foreground leading-relaxed"
+                className="flex items-start text-sm text-muted-foreground leading-relaxed"
               >
-                {highlight}
-              </div>
+                <span className="mr-2.5 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                <span>{highlight}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
 
         {/* Tech badges */}
@@ -180,7 +181,7 @@ export default function ProjectsCard({
         </div>
 
         {/* Buttons */}
-        <div className="mt-6 flex items-center gap-3 pt-2">
+        <div className="mt-auto flex items-center gap-3 pt-6">
           {githubUrl && (
             <a
               href={githubUrl}

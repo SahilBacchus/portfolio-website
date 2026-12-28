@@ -1,5 +1,16 @@
 "use client";
 
+import React from "react";
+import { FaAws } from "react-icons/fa";
+import {
+  SiDocker,
+  SiFastapi,
+  SiGooglegemini,
+  SiJupyter,
+  SiLanggraph,
+  SiRiscv,
+} from "react-icons/si";
+import Highlight from "@/components/Highlight";
 import ProjectsCard from "@/components/ProjectsCard";
 
 const projectsData = [
@@ -11,12 +22,11 @@ const projectsData = [
     githubUrl: "https://github.com/SahilBacchus/ai-task-breakdown",
     liveUrl: "https://ai-task-breakdown-frontend.vercel.app/",
     imageSrc: "/images/ai-task-breakdown-image.png",
-    className: "border-violet-800/40 border-4",
     highlights: [
-      "🧠 Gemini-powered task decomposition into Kanban boards",
-      "💬 Natural language chat interface for task editing",
-      "📊 ~20% improvement in LLM output correctness via embedding validation",
-      "👥 Led 5-person Agile team as PM + lead developer",
+      <><Highlight icon={SiGooglegemini}>Gemini</Highlight>-powered task decomposition into Kanban boards</>,
+      <>Natural language chat interface for task editing</>,
+      <><Highlight>~20%</Highlight> improvement in LLM output correctness via embedding validation</>,
+      <>Led <Highlight>5-person Agile team</Highlight> as PM & lead developer</>,
     ],
   },
   {
@@ -25,11 +35,10 @@ const projectsData = [
       "Multi-agent LLM pipeline coordinating market data, SEC filings, and news into structured equity research briefs.",
     technologies: ["LangChain", "LangGraph", "Ollama"],
     githubUrl: "https://github.com/SahilBacchus/stock-brief",
-    className: "border-emerald-800/40 border-4",
     highlights: [
-      "🤖 Multi-agent LangGraph orchestration system",
-      "📄 Automates SEC + news + market data synthesis",
-      "⚡ ~80% reduction in manual research time",
+      <>Multi-agent <Highlight icon={SiLanggraph}>LangGraph</Highlight> orchestration system</>,
+      <>Automates SEC filings, news, and market data synthesis</>,
+      <><Highlight>~80% reduction</Highlight> in manual research time</>,
     ],
   },
   {
@@ -38,12 +47,11 @@ const projectsData = [
       "Edge-optimized CNN achieving high accuracy with reduced latency using depthwise separable convolutions.",
     technologies: ["PyTorch", "FastAPI", "Docker", "AWS"],
     githubUrl: "https://github.com/SahilBacchus/edge-vision-cnn",
-    className: "border-blue-800/40 border-4",
     highlights: [
-      "🧬 MobileNet-style depthwise separable CNN",
-      "📈 >91% CIFAR-10 accuracy",
-      "🚀 ~6x inference speed improvement",
-      "🐳 Dockerized FastAPI deployed on AWS EC2",
+      <>MobileNet-style <Highlight>depthwise separable CNN</Highlight></>,
+      <><Highlight>&gt;91%</Highlight> CIFAR-10 accuracy</>,
+      <><Highlight>~6x</Highlight> inference speed improvement</>,
+      <><Highlight icon={SiDocker}>Dockerized</Highlight> <Highlight icon={SiFastapi}>FastAPI</Highlight> service deployed on <Highlight icon={FaAws}>AWS EC2</Highlight></>,
     ],
   },
   {
@@ -52,11 +60,10 @@ const projectsData = [
       "ML algorithms implemented from scratch in RISC-V assembly for deep understanding of fundamentals.",
     technologies: ["Python", "C", "RISC-V Assembly"],
     githubUrl: "https://github.com/SahilBacchus/ml-in-assembly",
-    className: "border-amber-800/40 border-4",
     highlights: [
-      "🧮 Linear regression, gradient descent, perceptron in assembly",
-      "📚 Jupyter notebooks connecting math → implementation",
-      "🧪 Breast cancer classification with 92% accuracy",
+      <>Linear regression, gradient descent, and perceptron in <Highlight icon={SiRiscv}>RISC-V assembly</Highlight></>,
+      <><Highlight icon={SiJupyter}>Jupyter notebooks</Highlight> connecting math → implementation</>,
+      <>Breast cancer classification with <Highlight>92% accuracy</Highlight></>,
     ],
   },
   {
@@ -64,12 +71,11 @@ const projectsData = [
     description:
       "Embedded productivity device with gamified breaks designed for focus and accessibility.",
     technologies: ["MicroPython", "Embedded Systems"],
-    className: "border-rose-800/40 border-4",
     highlights: [
-      "🍅 Pomodoro timer + Space Invaders-style break game",
-      "🧠 Designed for neurodiverse students",
-      "🧪 Usability tested with 10+ users",
-      "🔧 Led software + embedded hardware integration",
+      <><Highlight>Pomodoro timer</Highlight> + <Highlight>Space Invaders</Highlight>-style break game</>,
+      <>Designed for <Highlight>neurodiverse students</Highlight></>,
+      <>Usability tested with <Highlight>10+ users</Highlight></>,
+      <>Led software + embedded hardware integration</>,
     ],
   },
   {
@@ -78,12 +84,11 @@ const projectsData = [
       "Java-based flight booking system with role-based access control and full CRUD functionality for flights and bookings.",
     technologies: ["Java", "Swing", "MySQL"],
     githubUrl: "https://github.com/Jibran-Som/FlightReservationSystem",
-    className: "border-cyan-800/40 border-4",
     highlights: [
-      "🔐 Role-based access control for customers, agents, and admins",
-      "✈️ Flight search, booking management, and CRUD operations",
-      "📐 Designed system architecture using UML diagrams",
-      "👥 Led SDLC for a 4-person team with modular design principles",
+      <><Highlight>Role-based access control</Highlight> for customers, agents, and admins</>,
+      <>Flight search, booking management, and <Highlight>CRUD</Highlight> operations</>,
+      <>Designed system architecture using <Highlight>UML diagrams</Highlight></>,
+      <>Led SDLC for a <Highlight>4-person team</Highlight> with modular design principles</>,
     ],
   },
 ];
