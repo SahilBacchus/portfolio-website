@@ -52,10 +52,10 @@ export default function ExperienceCard({
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                className="font-medium text-primary hover:underline"
               >
                 {company}
-                <ExternalLink className="h-3 w-3" />
+                <ExternalLink className="ml-1 inline-block h-3 w-3 shrink-0" />
               </a>
             ) : (
               <span className="font-medium text-primary">{company}</span>
