@@ -1,6 +1,38 @@
 "use client";
 
+import React from "react";
+import type { IconType } from "react-icons";
+import { FaAws } from "react-icons/fa";
+import {
+  SiDocker,
+  SiFastapi,
+  SiGooglegemini,
+  SiJupyter,
+  SiLanggraph,
+  SiRiscv,
+} from "react-icons/si";
 import ProjectsCard from "@/components/ProjectsCard";
+
+// Helper to subtly emphasize key tech and metrics inside highlight bullets
+const B = ({
+  icon: Icon,
+  children,
+}: {
+  icon?: IconType;
+  children: React.ReactNode;
+}) => (
+  <strong
+    className={`font-semibold text-foreground${Icon ? " whitespace-nowrap" : ""}`}
+  >
+    {Icon && (
+      <Icon
+        className="inline-block h-3.5 w-3.5 -mt-0.5 mr-1.5 text-primary"
+        aria-hidden="true"
+      />
+    )}
+    {children}
+  </strong>
+);
 
 const projectsData = [
   {
@@ -12,10 +44,10 @@ const projectsData = [
     liveUrl: "https://ai-task-breakdown-frontend.vercel.app/",
     imageSrc: "/images/ai-task-breakdown-image.png",
     highlights: [
-      "Gemini-powered task decomposition into Kanban boards",
-      "Natural language chat interface for task editing",
-      "~20% improvement in LLM output correctness via embedding validation",
-      "Led 5-person Agile team as PM + lead developer",
+      <><B icon={SiGooglegemini}>Gemini</B>-powered task decomposition into Kanban boards</>,
+      <>Natural language chat interface for task editing</>,
+      <><B>~20%</B> improvement in LLM output correctness via embedding validation</>,
+      <>Led <B>5-person Agile team</B> as PM + lead developer</>,
     ],
   },
   {
@@ -25,9 +57,9 @@ const projectsData = [
     technologies: ["LangChain", "LangGraph", "Ollama"],
     githubUrl: "https://github.com/SahilBacchus/stock-brief",
     highlights: [
-      "Multi-agent LangGraph orchestration system",
-      "Automates SEC + news + market data synthesis",
-      "~80% reduction in manual research time",
+      <>Multi-agent <B icon={SiLanggraph}>LangGraph</B> orchestration system</>,
+      <>Automates SEC + news + market data synthesis</>,
+      <><B>~80% reduction</B> in manual research time</>,
     ],
   },
   {
@@ -37,10 +69,10 @@ const projectsData = [
     technologies: ["PyTorch", "FastAPI", "Docker", "AWS"],
     githubUrl: "https://github.com/SahilBacchus/edge-vision-cnn",
     highlights: [
-      "MobileNet-style depthwise separable CNN",
-      ">91% CIFAR-10 accuracy",
-      "~6x inference speed improvement",
-      "Dockerized FastAPI deployed on AWS EC2",
+      <>MobileNet-style <B>depthwise separable CNN</B></>,
+      <><B>&gt;91%</B> CIFAR-10 accuracy</>,
+      <><B>~6x</B> inference speed improvement</>,
+      <><B icon={SiDocker}>Dockerized</B> <B icon={SiFastapi}>FastAPI</B> deployed on <B icon={FaAws}>AWS EC2</B></>,
     ],
   },
   {
@@ -50,9 +82,9 @@ const projectsData = [
     technologies: ["Python", "C", "RISC-V Assembly"],
     githubUrl: "https://github.com/SahilBacchus/ml-in-assembly",
     highlights: [
-      "Linear regression, gradient descent, perceptron in assembly",
-      "Jupyter notebooks connecting math → implementation",
-      "Breast cancer classification with 92% accuracy",
+      <>Linear regression, gradient descent, perceptron in <B icon={SiRiscv}>assembly</B></>,
+      <><B icon={SiJupyter}>Jupyter notebooks</B> connecting math → implementation</>,
+      <>Breast cancer classification with <B>92% accuracy</B></>,
     ],
   },
   {
@@ -61,10 +93,10 @@ const projectsData = [
       "Embedded productivity device with gamified breaks designed for focus and accessibility.",
     technologies: ["MicroPython", "Embedded Systems"],
     highlights: [
-      "Pomodoro timer + Space Invaders-style break game",
-      "Designed for neurodiverse students",
-      "Usability tested with 10+ users",
-      "Led software + embedded hardware integration",
+      <><B>Pomodoro timer</B> + <B>Space Invaders</B>-style break game</>,
+      <>Designed for <B>neurodiverse students</B></>,
+      <>Usability tested with <B>10+ users</B></>,
+      <>Led software + embedded hardware integration</>,
     ],
   },
   {
@@ -74,10 +106,10 @@ const projectsData = [
     technologies: ["Java", "Swing", "MySQL"],
     githubUrl: "https://github.com/Jibran-Som/FlightReservationSystem",
     highlights: [
-      "Role-based access control for customers, agents, and admins",
-      "Flight search, booking management, and CRUD operations",
-      "Designed system architecture using UML diagrams",
-      "Led SDLC for a 4-person team with modular design principles",
+      <><B>Role-based access control</B> for customers, agents, and admins</>,
+      <>Flight search, booking management, and <B>CRUD</B> operations</>,
+      <>Designed system architecture using <B>UML diagrams</B></>,
+      <>Led SDLC for a <B>4-person team</B> with modular design principles</>,
     ],
   },
 ];

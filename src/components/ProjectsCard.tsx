@@ -23,7 +23,7 @@ export interface ProjectsCardProps {
   /** Optional alt text for the thumbnail */
   imageAlt?: string;
   /** Optional project highlights */
-  highlights?: string[];
+  highlights?: React.ReactNode[];
   /** Additional CSS classes */
   className?: string;
   /** Optional layout variant for bento emphasis */
