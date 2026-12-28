@@ -105,7 +105,7 @@ export default function ProjectsCard({
         transformPerspective: 1200,
       }}
       className={cn(
-        "group relative flex h-full flex-col rounded-2xl border-2 border-white/10 bg-slate-950/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:shadow-2xl overflow-hidden",
+        "group relative flex h-full flex-col rounded-2xl border-4 border-white/10 bg-slate-950/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:shadow-2xl overflow-hidden",
         className,
       )}
     >
