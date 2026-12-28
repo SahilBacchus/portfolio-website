@@ -122,7 +122,7 @@ export default function ProjectsCard({
             alt={imageAlt}
             fill
             className={cn(
-              "object-cover object-top transition-transform duration-500 group-hover:scale-105",
+              "object-cover object-top transition-transform duration-500",
               variant === "featured"
                 ? "group-hover:scale-[1.03]"
                 : "group-hover:scale-105"
@@ -181,7 +181,7 @@ export default function ProjectsCard({
         </div>
 
         {/* Buttons */}
-        <div className="mt-6 flex items-center gap-3 pt-2">
+        <div className="mt-auto flex items-center gap-3 pt-6">
           {githubUrl && (
             <a
               href={githubUrl}
