@@ -8,8 +8,8 @@ export default function ContactSection() {
   return (
     <footer className="relative w-full bg-background pt-12 pb-8 text-foreground">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Card container – lighter background for contrast */}
-        <div className="relative overflow-visible rounded-2xl border border-white/20 bg-black/30 p-6 text-center backdrop-blur-md">
+        {/* Card container – matches ProfileCard and ProjectsCard glass surface */}
+        <div className="relative overflow-visible rounded-2xl border border-white/10 bg-slate-950/40 p-6 text-center backdrop-blur-md">
           {/* DarkVeil background */}
           <div className="absolute inset-0 -z-10 opacity-60 overflow-hidden rounded-2xl pointer-events-none">
             <DarkVeil hueShift={15} speed={0.8} />
@@ -17,7 +17,7 @@ export default function ContactSection() {
 
           {/* "Contact" pill - straddles top border */}
           <div className="absolute -top-5 left-1/2 -translate-x-1/2">
-            <div className="inline-flex rounded-full border border-white/20 bg-gray-600 px-6 py-2">
+            <div className="inline-flex rounded-full border-4 border-white/25 bg-slate-950/90 px-6 py-2 backdrop-blur-md">
               <span className="text-sm font-semibold uppercase tracking-wider text-primary">
                 Contact
               </span>
