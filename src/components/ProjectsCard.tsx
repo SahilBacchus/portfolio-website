@@ -149,16 +149,17 @@ export default function ProjectsCard({
 
         {/* Highlights */}
         {highlights.length > 0 && (
-          <div className="mt-4 space-y-2">
+          <ul className="mt-4 space-y-2 list-none pl-0">
             {highlights.slice(0, 4).map((highlight, idx) => (
-              <div
+              <li
                 key={idx}
-                className="text-sm text-muted-foreground leading-relaxed"
+                className="flex items-start text-sm text-muted-foreground leading-relaxed"
               >
-                {highlight}
-              </div>
+                <span className="mr-2.5 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                <span>{highlight}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
 
         {/* Tech badges */}

@@ -12,10 +12,10 @@ const projectsData = [
     liveUrl: "https://ai-task-breakdown-frontend.vercel.app/",
     imageSrc: "/images/ai-task-breakdown-image.png",
     highlights: [
-      "🧠 Gemini-powered task decomposition into Kanban boards",
-      "💬 Natural language chat interface for task editing",
-      "📊 ~20% improvement in LLM output correctness via embedding validation",
-      "👥 Led 5-person Agile team as PM + lead developer",
+      "Gemini-powered task decomposition into Kanban boards",
+      "Natural language chat interface for task editing",
+      "~20% improvement in LLM output correctness via embedding validation",
+      "Led 5-person Agile team as PM + lead developer",
     ],
   },
   {
@@ -25,9 +25,9 @@ const projectsData = [
     technologies: ["LangChain", "LangGraph", "Ollama"],
     githubUrl: "https://github.com/SahilBacchus/stock-brief",
     highlights: [
-      "🤖 Multi-agent LangGraph orchestration system",
-      "📄 Automates SEC + news + market data synthesis",
-      "⚡ ~80% reduction in manual research time",
+      "Multi-agent LangGraph orchestration system",
+      "Automates SEC + news + market data synthesis",
+      "~80% reduction in manual research time",
     ],
   },
   {
@@ -37,10 +37,10 @@ const projectsData = [
     technologies: ["PyTorch", "FastAPI", "Docker", "AWS"],
     githubUrl: "https://github.com/SahilBacchus/edge-vision-cnn",
     highlights: [
-      "🧬 MobileNet-style depthwise separable CNN",
-      "📈 >91% CIFAR-10 accuracy",
-      "🚀 ~6x inference speed improvement",
-      "🐳 Dockerized FastAPI deployed on AWS EC2",
+      "MobileNet-style depthwise separable CNN",
+      ">91% CIFAR-10 accuracy",
+      "~6x inference speed improvement",
+      "Dockerized FastAPI deployed on AWS EC2",
     ],
   },
   {
@@ -50,9 +50,9 @@ const projectsData = [
     technologies: ["Python", "C", "RISC-V Assembly"],
     githubUrl: "https://github.com/SahilBacchus/ml-in-assembly",
     highlights: [
-      "🧮 Linear regression, gradient descent, perceptron in assembly",
-      "📚 Jupyter notebooks connecting math → implementation",
-      "🧪 Breast cancer classification with 92% accuracy",
+      "Linear regression, gradient descent, perceptron in assembly",
+      "Jupyter notebooks connecting math → implementation",
+      "Breast cancer classification with 92% accuracy",
     ],
   },
   {
@@ -61,10 +61,10 @@ const projectsData = [
       "Embedded productivity device with gamified breaks designed for focus and accessibility.",
     technologies: ["MicroPython", "Embedded Systems"],
     highlights: [
-      "🍅 Pomodoro timer + Space Invaders-style break game",
-      "🧠 Designed for neurodiverse students",
-      "🧪 Usability tested with 10+ users",
-      "🔧 Led software + embedded hardware integration",
+      "Pomodoro timer + Space Invaders-style break game",
+      "Designed for neurodiverse students",
+      "Usability tested with 10+ users",
+      "Led software + embedded hardware integration",
     ],
   },
   {
@@ -74,10 +74,10 @@ const projectsData = [
     technologies: ["Java", "Swing", "MySQL"],
     githubUrl: "https://github.com/Jibran-Som/FlightReservationSystem",
     highlights: [
-      "🔐 Role-based access control for customers, agents, and admins",
-      "✈️ Flight search, booking management, and CRUD operations",
-      "📐 Designed system architecture using UML diagrams",
-      "👥 Led SDLC for a 4-person team with modular design principles",
+      "Role-based access control for customers, agents, and admins",
+      "Flight search, booking management, and CRUD operations",
+      "Designed system architecture using UML diagrams",
+      "Led SDLC for a 4-person team with modular design principles",
     ],
   },
 ];
