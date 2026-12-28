@@ -47,7 +47,7 @@ const projectsData = [
       <><B icon={SiGooglegemini}>Gemini</B>-powered task decomposition into Kanban boards</>,
       <>Natural language chat interface for task editing</>,
       <><B>~20%</B> improvement in LLM output correctness via embedding validation</>,
-      <>Led <B>5-person Agile team</B> as PM + lead developer</>,
+      <>Led <B>5-person Agile team</B> as PM & lead developer</>,
     ],
   },
   {
@@ -58,7 +58,7 @@ const projectsData = [
     githubUrl: "https://github.com/SahilBacchus/stock-brief",
     highlights: [
       <>Multi-agent <B icon={SiLanggraph}>LangGraph</B> orchestration system</>,
-      <>Automates SEC + news + market data synthesis</>,
+      <>Automates SEC filings, news, and market data synthesis</>,
       <><B>~80% reduction</B> in manual research time</>,
     ],
   },
@@ -72,7 +72,7 @@ const projectsData = [
       <>MobileNet-style <B>depthwise separable CNN</B></>,
       <><B>&gt;91%</B> CIFAR-10 accuracy</>,
       <><B>~6x</B> inference speed improvement</>,
-      <><B icon={SiDocker}>Dockerized</B> <B icon={SiFastapi}>FastAPI</B> deployed on <B icon={FaAws}>AWS EC2</B></>,
+      <><B icon={SiDocker}>Dockerized</B> <B icon={SiFastapi}>FastAPI</B> service deployed on <B icon={FaAws}>AWS EC2</B></>,
     ],
   },
   {
@@ -82,7 +82,7 @@ const projectsData = [
     technologies: ["Python", "C", "RISC-V Assembly"],
     githubUrl: "https://github.com/SahilBacchus/ml-in-assembly",
     highlights: [
-      <>Linear regression, gradient descent, perceptron in <B icon={SiRiscv}>assembly</B></>,
+      <>Linear regression, gradient descent, and perceptron in <B icon={SiRiscv}>RISC-V assembly</B></>,
       <><B icon={SiJupyter}>Jupyter notebooks</B> connecting math → implementation</>,
       <>Breast cancer classification with <B>92% accuracy</B></>,
     ],
