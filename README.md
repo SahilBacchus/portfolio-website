@@ -35,7 +35,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## 📄 License
 
-This source code is available to view for educational and inspirational purposes. Please refer to the [LICENSE](LICENSE) file for full terms and usage permissions.
+This source code is available to view for educational and inspirational purposes. Please refer to the [LICENSE](LICENSE.md) file for full terms and usage permissions.
 
 ## 🙏 Acknowledgements
 
@@ -45,6 +45,7 @@ A few open-source projects that helped bring this portfolio to life:
 - [React Bits](https://reactbits.dev/) (Dark Veil)
 - [Magic UI](https://magicui.design/) (Dia Text Reveal)
 - [Aceternity UI](https://ui.aceternity.com/) (Timeline)
+- [Maple Mono](https://github.com/subframe7536/maple-font) (Font)
 - ASCII art generated with [Figlet](http://www.figlet.org/)
 
 --- 
