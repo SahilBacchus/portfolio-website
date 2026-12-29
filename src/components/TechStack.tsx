@@ -14,8 +14,12 @@ import {
   SiPostgresql,
   SiGit,
   SiLangchain,
+  SiLanggraph,
+  SiC,
+  SiCplusplus,
+  SiRiscv,
 } from "react-icons/si";
-import { FaJava, FaAws, FaBrain, FaMicrochip } from "react-icons/fa";
+import { FaJava, FaAws, FaMicrochip } from "react-icons/fa";
 import { cn } from "@/lib/utils";
 
 const skillsData = [
@@ -25,8 +29,8 @@ const skillsData = [
       { name: "Python", icon: SiPython },
       { name: "TypeScript", icon: SiTypescript },
       { name: "Java", icon: FaJava },
-      { name: "C/C++", icon: null },
-      { name: "RISC-V Assembly", icon: null },
+      { name: "C/C++", icon: SiCplusplus },
+      { name: "RISC-V Assembly", icon: SiRiscv },
     ],
   },
   {
@@ -43,7 +47,7 @@ const skillsData = [
       { name: "PyTorch", icon: SiPytorch },
       { name: "TensorFlow", icon: SiTensorflow },
       { name: "LangChain", icon: SiLangchain },
-      { name: "LangGraph", icon: FaBrain },
+      { name: "LangGraph", icon: SiLanggraph },
     ],
   },
   {
@@ -65,7 +69,7 @@ const skillsData = [
     category: "Embedded",
     skills: [
       { name: "FPGA", icon: FaMicrochip },
-      { name: "Embedded C", icon: null },
+      { name: "Embedded C", icon: SiC },
     ],
   },
 ];
