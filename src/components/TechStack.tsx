@@ -113,7 +113,7 @@ export default function TechStack() {
                       )}
                     >
                       {Icon && (
-                        <Icon className="h-4 w-4 shrink-0 text-primary" />
+                        <Icon className="h-5 w-5 shrink-0 text-primary overflow-visible" />
                       )}
 
                       <span className="text-sm font-medium">{skill.name}</span>

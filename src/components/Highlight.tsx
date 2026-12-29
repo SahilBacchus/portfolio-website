@@ -14,7 +14,7 @@ export default function Highlight({ icon: Icon, children }: HighlightProps) {
     >
       {Icon && (
         <Icon
-          className="inline-block h-3.5 w-3.5 -mt-0.5 mr-1.5 text-primary"
+          className="inline-block h-3.5 w-3.5 -mt-0.5 mr-1.5 overflow-visible text-primary"
           aria-hidden="true"
         />
       )}
